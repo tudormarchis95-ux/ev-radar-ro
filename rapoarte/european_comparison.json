@@ -587,6 +587,198 @@
                     "previousYearBev": 10112
                 }
             ]
+        },
+        "2026-10": {
+            "metric": "monthly-new-passenger-bev",
+            "definition": "Autoturisme BEV noi / total autoturisme noi, în luna calendaristică",
+            "source": "ACEA",
+            "sourceUrl": "https://www.acea.auto/files/Press_release_car_registrations_October_2026.pdf",
+            "sourcePage": "https://www.acea.auto/pc-registrations/new-car-registrations-5-4-in-october-2026-year-to-date-battery-electric-23-4-market-share/",
+            "sourceSha256": "96b520fd2a2051f7973bd62dc92e83be99c25133335ea143bf960cecb9c9c70f",
+            "publishedAt": "2026-11-24",
+            "provisional": true,
+            "countries": [
+                {
+                    "code": "AT",
+                    "name": "Austria",
+                    "flag": "🇦🇹",
+                    "bev": 8434,
+                    "total": 24174,
+                    "yoy": 63.3,
+                    "previousYearBev": 5165
+                },
+                {
+                    "code": "BG",
+                    "name": "Bulgaria",
+                    "flag": "🇧🇬",
+                    "bev": 877,
+                    "total": 5373,
+                    "yoy": 211.0,
+                    "previousYearBev": 282
+                },
+                {
+                    "code": "CZ",
+                    "name": "Cehia",
+                    "flag": "🇨🇿",
+                    "bev": 1820,
+                    "total": 19364,
+                    "yoy": 44.0,
+                    "previousYearBev": 1264
+                },
+                {
+                    "code": "HR",
+                    "name": "Croația",
+                    "flag": "🇭🇷",
+                    "bev": 186,
+                    "total": 4977,
+                    "yoy": -12.3,
+                    "previousYearBev": 212
+                },
+                {
+                    "code": "EE",
+                    "name": "Estonia",
+                    "flag": "🇪🇪",
+                    "bev": 188,
+                    "total": 1549,
+                    "yoy": 144.2,
+                    "previousYearBev": 77
+                },
+                {
+                    "code": "GR",
+                    "name": "Grecia",
+                    "flag": "🇬🇷",
+                    "bev": 2045,
+                    "total": 14031,
+                    "yoy": 155.9,
+                    "previousYearBev": 799
+                },
+                {
+                    "code": "LV",
+                    "name": "Letonia",
+                    "flag": "🇱🇻",
+                    "bev": 423,
+                    "total": 1863,
+                    "yoy": 235.7,
+                    "previousYearBev": 126
+                },
+                {
+                    "code": "LT",
+                    "name": "Lituania",
+                    "flag": "🇱🇹",
+                    "bev": 504,
+                    "total": 3725,
+                    "yoy": 64.2,
+                    "previousYearBev": 307
+                },
+                {
+                    "code": "PL",
+                    "name": "Polonia",
+                    "flag": "🇵🇱",
+                    "bev": 3443,
+                    "total": 55918,
+                    "yoy": -28.4,
+                    "previousYearBev": 4811
+                },
+                {
+                    "code": "RO",
+                    "name": "România",
+                    "flag": "🇷🇴",
+                    "bev": 1495,
+                    "total": 12116,
+                    "yoy": 46.7,
+                    "previousYearBev": 1019
+                },
+                {
+                    "code": "SK",
+                    "name": "Slovacia",
+                    "flag": "🇸🇰",
+                    "bev": 821,
+                    "total": 7409,
+                    "yoy": 103.7,
+                    "previousYearBev": 403
+                },
+                {
+                    "code": "SI",
+                    "name": "Slovenia",
+                    "flag": "🇸🇮",
+                    "bev": 1130,
+                    "total": 5037,
+                    "yoy": 64.5,
+                    "previousYearBev": 687
+                },
+                {
+                    "code": "HU",
+                    "name": "Ungaria",
+                    "flag": "🇭🇺",
+                    "bev": 1037,
+                    "total": 10356,
+                    "yoy": 10.0,
+                    "previousYearBev": 943
+                },
+                {
+                    "code": "NO",
+                    "name": "Norvegia",
+                    "flag": "🇳🇴",
+                    "bev": 15536,
+                    "total": 15725,
+                    "yoy": 43.2,
+                    "previousYearBev": 10852
+                },
+                {
+                    "code": "NL",
+                    "name": "Țările de Jos",
+                    "flag": "🇳🇱",
+                    "bev": 18243,
+                    "total": 33061,
+                    "yoy": 31.3,
+                    "previousYearBev": 13899
+                },
+                {
+                    "code": "SE",
+                    "name": "Suedia",
+                    "flag": "🇸🇪",
+                    "bev": 12594,
+                    "total": 24660,
+                    "yoy": 44.6,
+                    "previousYearBev": 8707
+                },
+                {
+                    "code": "GB",
+                    "name": "Regatul Unit",
+                    "flag": "🇬🇧",
+                    "bev": 48858,
+                    "total": 152730,
+                    "yoy": 32.7,
+                    "previousYearBev": 36830
+                },
+                {
+                    "code": "FR",
+                    "name": "Franța",
+                    "flag": "🇫🇷",
+                    "bev": 61958,
+                    "total": 149338,
+                    "yoy": 81.7,
+                    "previousYearBev": 34108
+                },
+                {
+                    "code": "DE",
+                    "name": "Germania",
+                    "flag": "🇩🇪",
+                    "bev": 94086,
+                    "total": 254492,
+                    "yoy": 79.5,
+                    "previousYearBev": 52425
+                },
+                {
+                    "code": "ES",
+                    "name": "Spania",
+                    "flag": "🇪🇸",
+                    "bev": 16425,
+                    "total": 98487,
+                    "yoy": 81.2,
+                    "previousYearBev": 9065
+                }
+            ]
         }
     },
     "fleetPeriods": {
