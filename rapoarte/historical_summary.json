@@ -923,6 +923,18 @@
             "totalNewAllFuels": 13082,
             "evShare": 0.11947714416755847,
             "usedShare": 0.27470997679814385
+        },
+        "NOV": {
+            "totalAutoReg": 2678,
+            "totalUtilReg": 113,
+            "totalRadieri": 74,
+            "grossRegistrations": 2791,
+            "netFleetGrowth": 2717,
+            "totalNewEv": 2151,
+            "totalUsedEv": 640,
+            "totalNewAllFuels": 16529,
+            "evShare": 0.13013491439288524,
+            "usedShare": 0.22930849158007882
         }
     }
 }

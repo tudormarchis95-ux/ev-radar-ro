@@ -1,0 +1,1131 @@
+{
+    "totalAutoReg": 2678,
+    "totalUtilReg": 113,
+    "totalRadieri": 74,
+    "totalAutoNewEv": 2079,
+    "totalAutoUsedEv": 599,
+    "totalUtilNewEv": 72,
+    "totalUtilUsedEv": 41,
+    "totalNewEv": 2151,
+    "totalUsedEv": 640,
+    "totalNewAllFuels": 16529,
+    "evShare": 0.13013491439288524,
+    "usedShare": 0.22930849158007882,
+    "yoyGrowth": 79.83247422680412,
+    "totalFirme": 1338,
+    "totalPf": 1452,
+    "inmatriculariModele": [
+        {
+            "marca": "TESLA",
+            "model": "MODEL 3",
+            "volum": 488
+        },
+        {
+            "marca": "MG",
+            "model": "MG4 URBAN",
+            "volum": 286
+        },
+        {
+            "marca": "TESLA",
+            "model": "MODEL Y",
+            "volum": 279
+        },
+        {
+            "marca": "DACIA",
+            "model": "SPRING",
+            "volum": 112
+        },
+        {
+            "marca": "FORD",
+            "model": "PUMA",
+            "volum": 109
+        },
+        {
+            "marca": "BYD",
+            "model": "SEALION 7",
+            "volum": 99
+        },
+        {
+            "marca": "BYD",
+            "model": "DOLPHIN SURF",
+            "volum": 85
+        },
+        {
+            "marca": "RENAULT",
+            "model": "5 E-TECH",
+            "volum": 81
+        },
+        {
+            "marca": "TOYOTA",
+            "model": "C-HR",
+            "volum": 59
+        },
+        {
+            "marca": "MAZDA",
+            "model": "6E",
+            "volum": 49
+        },
+        {
+            "marca": "HYUNDAI",
+            "model": "KONA",
+            "volum": 45
+        },
+        {
+            "marca": "RENAULT",
+            "model": "ZOE",
+            "volum": 40
+        },
+        {
+            "marca": "TOYOTA",
+            "model": "BZ4X",
+            "volum": 38
+        },
+        {
+            "marca": "BYD",
+            "model": "SEAL U",
+            "volum": 35
+        },
+        {
+            "marca": "MERCEDES-BENZ",
+            "model": "GLC",
+            "volum": 32
+        },
+        {
+            "marca": "BYD",
+            "model": "SEAL",
+            "volum": 29
+        },
+        {
+            "marca": "MAZDA",
+            "model": "CX 6E",
+            "volum": 26
+        },
+        {
+            "marca": "CADILLAC",
+            "model": "LYRIQ",
+            "volum": 24
+        },
+        {
+            "marca": "FORD",
+            "model": "EXPLORER",
+            "volum": 23
+        },
+        {
+            "marca": "VOLKSWAGEN",
+            "model": "ID.4",
+            "volum": 23
+        },
+        {
+            "marca": "BMW",
+            "model": "IX3",
+            "volum": 22
+        },
+        {
+            "marca": "BYD",
+            "model": "ATTO 2",
+            "volum": 21
+        },
+        {
+            "marca": "LEAPMOTOR",
+            "model": "T03",
+            "volum": 20
+        },
+        {
+            "marca": "MG",
+            "model": "S5 EV",
+            "volum": 20
+        },
+        {
+            "marca": "VOLVO",
+            "model": "EX30",
+            "volum": 20
+        },
+        {
+            "marca": "NISSAN",
+            "model": "LEAF",
+            "volum": 19
+        },
+        {
+            "marca": "TESLA",
+            "model": "MODEL S",
+            "volum": 19
+        },
+        {
+            "marca": "VOLKSWAGEN",
+            "model": "ID. POLO 155KW",
+            "volum": 18
+        },
+        {
+            "marca": "FORD",
+            "model": "MUSTANG MACH E",
+            "volum": 17
+        },
+        {
+            "marca": "FORD",
+            "model": "CAPRI",
+            "volum": 16
+        },
+        {
+            "marca": "KIA",
+            "model": "NIRO EV",
+            "volum": 16
+        },
+        {
+            "marca": "FORD",
+            "model": "TRANSIT CUSTOM",
+            "volum": 15
+        },
+        {
+            "marca": "MAXUS",
+            "model": "EDELIVER 5",
+            "volum": 15
+        },
+        {
+            "marca": "BMW",
+            "model": "IX",
+            "volum": 13
+        },
+        {
+            "marca": "VOLKSWAGEN",
+            "model": "ID.3",
+            "volum": 13
+        },
+        {
+            "marca": "BMW",
+            "model": "I4",
+            "volum": 12
+        },
+        {
+            "marca": "BMW",
+            "model": "IX1",
+            "volum": 12
+        },
+        {
+            "marca": "FIAT",
+            "model": "500",
+            "volum": 12
+        },
+        {
+            "marca": "AUDI",
+            "model": "E-TRON (SUV)",
+            "volum": 11
+        },
+        {
+            "marca": "FORD",
+            "model": "TRANSIT COURIER",
+            "volum": 11
+        },
+        {
+            "marca": "RENAULT",
+            "model": "4 E-TECH",
+            "volum": 11
+        },
+        {
+            "marca": "XPENG",
+            "model": "G6",
+            "volum": 11
+        },
+        {
+            "marca": "AUDI",
+            "model": "Q4 E-TRON",
+            "volum": 10
+        },
+        {
+            "marca": "BMW",
+            "model": "I3",
+            "volum": 10
+        },
+        {
+            "marca": "CAVAN",
+            "model": "C1 PLUS",
+            "volum": 10
+        },
+        {
+            "marca": "MAXUS",
+            "model": "E-DELIVER 3",
+            "volum": 10
+        },
+        {
+            "marca": "MERCEDES-BENZ",
+            "model": "CLA 250+",
+            "volum": 10
+        },
+        {
+            "marca": "MERCEDES-BENZ",
+            "model": "ESPRINTER",
+            "volum": 10
+        },
+        {
+            "marca": "ZEEKR",
+            "model": "7X",
+            "volum": 10
+        },
+        {
+            "marca": "AION",
+            "model": "V",
+            "volum": 9
+        },
+        {
+            "marca": "MERCEDES-BENZ",
+            "model": "EQE",
+            "volum": 9
+        },
+        {
+            "marca": "VOLVO",
+            "model": "EX40",
+            "volum": 9
+        },
+        {
+            "marca": "BMW",
+            "model": "I5",
+            "volum": 8
+        },
+        {
+            "marca": "MINI",
+            "model": "COOPER SE",
+            "volum": 8
+        },
+        {
+            "marca": "HYUNDAI",
+            "model": "IONIQ 5",
+            "volum": 7
+        },
+        {
+            "marca": "KIA",
+            "model": "EV3",
+            "volum": 7
+        },
+        {
+            "marca": "MAZDA",
+            "model": "MX 30",
+            "volum": 7
+        },
+        {
+            "marca": "MERCEDES-BENZ",
+            "model": "EQS",
+            "volum": 7
+        },
+        {
+            "marca": "MG",
+            "model": "MG4",
+            "volum": 7
+        },
+        {
+            "marca": "RENAULT",
+            "model": "SCENIC E-TECH ELECTRIC",
+            "volum": 7
+        },
+        {
+            "marca": "SUZUKI",
+            "model": "E VITARA",
+            "volum": 7
+        },
+        {
+            "marca": "TESLA",
+            "model": "MODEL X",
+            "volum": 7
+        },
+        {
+            "marca": "XPENG",
+            "model": "G9",
+            "volum": 7
+        },
+        {
+            "marca": "BMW",
+            "model": "IX2",
+            "volum": 6
+        },
+        {
+            "marca": "MERCEDES-BENZ",
+            "model": "C 400 4MATIC ELECTRIC",
+            "volum": 6
+        },
+        {
+            "marca": "MG",
+            "model": "ZS EV",
+            "volum": 6
+        },
+        {
+            "marca": "NISSAN",
+            "model": "E-NV200",
+            "volum": 6
+        },
+        {
+            "marca": "SKODA",
+            "model": "ELROQ",
+            "volum": 6
+        },
+        {
+            "marca": "SKODA",
+            "model": "EPIQ 155KW",
+            "volum": 6
+        },
+        {
+            "marca": "ZEEKR",
+            "model": "7GT",
+            "volum": 6
+        },
+        {
+            "marca": "BMW",
+            "model": "I7",
+            "volum": 5
+        },
+        {
+            "marca": "FORD",
+            "model": "TRANSIT",
+            "volum": 5
+        },
+        {
+            "marca": "LEAPMOTOR",
+            "model": "B10",
+            "volum": 5
+        },
+        {
+            "marca": "MERCEDES-BENZ",
+            "model": "GLB 250+",
+            "volum": 5
+        },
+        {
+            "marca": "PORSCHE",
+            "model": "MACAN 4",
+            "volum": 5
+        },
+        {
+            "marca": "RENAULT",
+            "model": "MEGANE E-TECH ELECTRIC",
+            "volum": 5
+        },
+        {
+            "marca": "VOLKSWAGEN",
+            "model": "ID.7",
+            "volum": 5
+        },
+        {
+            "marca": "AION",
+            "model": "UT",
+            "volum": 4
+        },
+        {
+            "marca": "AUDI",
+            "model": "Q6 E-TRON",
+            "volum": 4
+        },
+        {
+            "marca": "AUDI",
+            "model": "Q8 SPORTBACK E-TRON",
+            "volum": 4
+        },
+        {
+            "marca": "CUPRA",
+            "model": "RAVAL 99KW",
+            "volum": 4
+        },
+        {
+            "marca": "HYUNDAI",
+            "model": "IONIQ",
+            "volum": 4
+        },
+        {
+            "marca": "HYUNDAI",
+            "model": "IONIQ 6",
+            "volum": 4
+        },
+        {
+            "marca": "IVECO",
+            "model": "ESUPERJOLLY",
+            "volum": 4
+        },
+        {
+            "marca": "JAGUAR",
+            "model": "I PACE",
+            "volum": 4
+        },
+        {
+            "marca": "LEAPMOTOR",
+            "model": "B03X",
+            "volum": 4
+        },
+        {
+            "marca": "MERCEDES-BENZ",
+            "model": "EQA",
+            "volum": 4
+        },
+        {
+            "marca": "MERCEDES-BENZ",
+            "model": "EQC",
+            "volum": 4
+        },
+        {
+            "marca": "OPEL",
+            "model": "CORSA",
+            "volum": 4
+        },
+        {
+            "marca": "PORSCHE",
+            "model": "TAYCAN 4S",
+            "volum": 4
+        },
+        {
+            "marca": "SKODA",
+            "model": "ENYAQ",
+            "volum": 4
+        },
+        {
+            "marca": "VOLVO",
+            "model": "EX60",
+            "volum": 4
+        },
+        {
+            "marca": "AUDI",
+            "model": "A6 E-TRON",
+            "volum": 3
+        },
+        {
+            "marca": "FARIZON",
+            "model": "V7E",
+            "volum": 3
+        },
+        {
+            "marca": "FIAT",
+            "model": "PANDA",
+            "volum": 3
+        },
+        {
+            "marca": "FORD",
+            "model": "TOURNEO COURIER",
+            "volum": 3
+        },
+        {
+            "marca": "KIA",
+            "model": "EV2",
+            "volum": 3
+        },
+        {
+            "marca": "KIA",
+            "model": "EV4",
+            "volum": 3
+        },
+        {
+            "marca": "LEAPMOTOR",
+            "model": "C10",
+            "volum": 3
+        },
+        {
+            "marca": "MERCEDES-BENZ",
+            "model": "CLA 350 4MATIC",
+            "volum": 3
+        },
+        {
+            "marca": "MERCEDES-BENZ",
+            "model": "EQB",
+            "volum": 3
+        },
+        {
+            "marca": "MERCEDES-BENZ",
+            "model": "EVITO",
+            "volum": 3
+        },
+        {
+            "marca": "MINI",
+            "model": "COOPER E",
+            "volum": 3
+        },
+        {
+            "marca": "PEUGEOT",
+            "model": "2008",
+            "volum": 3
+        },
+        {
+            "marca": "PORSCHE",
+            "model": "CAYENNE",
+            "volum": 3
+        },
+        {
+            "marca": "PORSCHE",
+            "model": "TAYCAN",
+            "volum": 3
+        },
+        {
+            "marca": "RENAULT",
+            "model": "TWINGO",
+            "volum": 3
+        },
+        {
+            "marca": "SERES",
+            "model": "5",
+            "volum": 3
+        },
+        {
+            "marca": "SMART",
+            "model": "#1",
+            "volum": 3
+        },
+        {
+            "marca": "SMART",
+            "model": "EQ FORFOUR",
+            "volum": 3
+        },
+        {
+            "marca": "TESLA",
+            "model": "MODEL NECUNOSCUT",
+            "volum": 3
+        },
+        {
+            "marca": "VOLKSWAGEN",
+            "model": "GOLF",
+            "volum": 3
+        },
+        {
+            "marca": "VOLKSWAGEN",
+            "model": "ID.5",
+            "volum": 3
+        },
+        {
+            "marca": "AUDI",
+            "model": "E-TRON GT",
+            "volum": 2
+        },
+        {
+            "marca": "BYD",
+            "model": "ATTO 3",
+            "volum": 2
+        },
+        {
+            "marca": "CITROEN",
+            "model": "C ZERO",
+            "volum": 2
+        },
+        {
+            "marca": "CITROEN",
+            "model": "E-C4",
+            "volum": 2
+        },
+        {
+            "marca": "CUPRA",
+            "model": "RAVAL 155KW",
+            "volum": 2
+        },
+        {
+            "marca": "GENESIS",
+            "model": "GV70 GENESIS",
+            "volum": 2
+        },
+        {
+            "marca": "KIA",
+            "model": "EV6",
+            "volum": 2
+        },
+        {
+            "marca": "KIA",
+            "model": "PV5",
+            "volum": 2
+        },
+        {
+            "marca": "LEAPMOTOR",
+            "model": "B05",
+            "volum": 2
+        },
+        {
+            "marca": "LEXUS",
+            "model": "ES350E",
+            "volum": 2
+        },
+        {
+            "marca": "MG",
+            "model": "MARVEL R ELECTRIC",
+            "volum": 2
+        },
+        {
+            "marca": "MG",
+            "model": "MG5",
+            "volum": 2
+        },
+        {
+            "marca": "MINI",
+            "model": "ACEMAN SE",
+            "volum": 2
+        },
+        {
+            "marca": "MINI",
+            "model": "COUNTRYMAN SE ALL4",
+            "volum": 2
+        },
+        {
+            "marca": "MINI",
+            "model": "JCW E",
+            "volum": 2
+        },
+        {
+            "marca": "OPEL",
+            "model": "MOKKA",
+            "volum": 2
+        },
+        {
+            "marca": "PEUGEOT",
+            "model": "208",
+            "volum": 2
+        },
+        {
+            "marca": "POLESTAR",
+            "model": "POLESTAR 2",
+            "volum": 2
+        },
+        {
+            "marca": "RENAULT",
+            "model": "KANGOO EXPRESS Z.E.",
+            "volum": 2
+        },
+        {
+            "marca": "RENAULT",
+            "model": "KANGOO VAN E-TECH ELECTRIC",
+            "volum": 2
+        },
+        {
+            "marca": "SKODA",
+            "model": "PEAQ 90",
+            "volum": 2
+        },
+        {
+            "marca": "SSANGYONG / KG MOBILITY",
+            "model": "KG MOBILITY MUSSO EV",
+            "volum": 2
+        },
+        {
+            "marca": "VOLKSWAGEN",
+            "model": "TRANSPORTER",
+            "volum": 2
+        },
+        {
+            "marca": "VOLKSWAGEN",
+            "model": "UP",
+            "volum": 2
+        },
+        {
+            "marca": "XIAOMI",
+            "model": "YU 7MAX",
+            "volum": 2
+        },
+        {
+            "marca": "XPENG",
+            "model": "P7+",
+            "volum": 2
+        },
+        {
+            "marca": "ABARTH",
+            "model": "500",
+            "volum": 1
+        },
+        {
+            "marca": "ALFA ROMEO",
+            "model": "JUNIOR",
+            "volum": 1
+        },
+        {
+            "marca": "AUDI",
+            "model": "Q8 E-TRON",
+            "volum": 1
+        },
+        {
+            "marca": "BLUECAR",
+            "model": "BLUESUMMER",
+            "volum": 1
+        },
+        {
+            "marca": "BMW",
+            "model": "I3S",
+            "volum": 1
+        },
+        {
+            "marca": "BYD",
+            "model": "ETP3",
+            "volum": 1
+        },
+        {
+            "marca": "BYD",
+            "model": "TANG EV",
+            "volum": 1
+        },
+        {
+            "marca": "CENNTRO",
+            "model": "LOGISTAR",
+            "volum": 1
+        },
+        {
+            "marca": "CITROEN",
+            "model": "E-C3",
+            "volum": 1
+        },
+        {
+            "marca": "CUPRA",
+            "model": "BORN",
+            "volum": 1
+        },
+        {
+            "marca": "CUPRA",
+            "model": "RAVAL 166KW",
+            "volum": 1
+        },
+        {
+            "marca": "DENZA",
+            "model": "Z9GT",
+            "volum": 1
+        },
+        {
+            "marca": "FARIZON",
+            "model": "V6E",
+            "volum": 1
+        },
+        {
+            "marca": "FIAT",
+            "model": "E-DOBLO",
+            "volum": 1
+        },
+        {
+            "marca": "FISKER",
+            "model": "OCEAN",
+            "volum": 1
+        },
+        {
+            "marca": "FORD",
+            "model": "MODEL NECUNOSCUT",
+            "volum": 1
+        },
+        {
+            "marca": "HYUNDAI",
+            "model": "INSTER",
+            "volum": 1
+        },
+        {
+            "marca": "IVECO",
+            "model": "EJOLLY",
+            "volum": 1
+        },
+        {
+            "marca": "JAC",
+            "model": "IEV7S",
+            "volum": 1
+        },
+        {
+            "marca": "JAC",
+            "model": "T9EV",
+            "volum": 1
+        },
+        {
+            "marca": "JEEP",
+            "model": "AVENGER",
+            "volum": 1
+        },
+        {
+            "marca": "KIA",
+            "model": "EV5",
+            "volum": 1
+        },
+        {
+            "marca": "KIA",
+            "model": "SOUL EV",
+            "volum": 1
+        },
+        {
+            "marca": "LEXUS",
+            "model": "RZ450E",
+            "volum": 1
+        },
+        {
+            "marca": "LEXUS",
+            "model": "RZ500E",
+            "volum": 1
+        },
+        {
+            "marca": "LYNK&CO",
+            "model": "LYNK & CO 02",
+            "volum": 1
+        },
+        {
+            "marca": "MAXUS",
+            "model": "E-DELIVER 9",
+            "volum": 1
+        },
+        {
+            "marca": "MERCEDES-BENZ",
+            "model": "AMG EQE",
+            "volum": 1
+        },
+        {
+            "marca": "MERCEDES-BENZ",
+            "model": "ECITAN",
+            "volum": 1
+        },
+        {
+            "marca": "MERCEDES-BENZ",
+            "model": "EQT",
+            "volum": 1
+        },
+        {
+            "marca": "MERCEDES-BENZ",
+            "model": "EQV",
+            "volum": 1
+        },
+        {
+            "marca": "MERCEDES-BENZ",
+            "model": "GLA 250 E",
+            "volum": 1
+        },
+        {
+            "marca": "MERCEDES-BENZ",
+            "model": "GLB 350 4MATIC",
+            "volum": 1
+        },
+        {
+            "marca": "MG",
+            "model": "CYBERSTER",
+            "volum": 1
+        },
+        {
+            "marca": "MINI",
+            "model": "ACEMAN E",
+            "volum": 1
+        },
+        {
+            "marca": "MINI",
+            "model": "COUNTRYMAN E",
+            "volum": 1
+        },
+        {
+            "marca": "MINI",
+            "model": "JCW ACEMAN E",
+            "volum": 1
+        },
+        {
+            "marca": "NISSAN",
+            "model": "ARIYA",
+            "volum": 1
+        },
+        {
+            "marca": "OPEL",
+            "model": "GRANDLAND",
+            "volum": 1
+        },
+        {
+            "marca": "PEUGEOT",
+            "model": "E PARTNER",
+            "volum": 1
+        },
+        {
+            "marca": "PORSCHE",
+            "model": "MACAN",
+            "volum": 1
+        },
+        {
+            "marca": "PORSCHE",
+            "model": "TAYCAN 4",
+            "volum": 1
+        },
+        {
+            "marca": "PORSCHE",
+            "model": "TAYCAN GTS",
+            "volum": 1
+        },
+        {
+            "marca": "RENAULT",
+            "model": "TRAFIC E-TECH",
+            "volum": 1
+        },
+        {
+            "marca": "SEAT",
+            "model": "MII",
+            "volum": 1
+        },
+        {
+            "marca": "SKODA",
+            "model": "PEAQ 90X",
+            "volum": 1
+        },
+        {
+            "marca": "SKYWELL",
+            "model": "ET5",
+            "volum": 1
+        },
+        {
+            "marca": "SMART",
+            "model": "EQ FORTWO",
+            "volum": 1
+        },
+        {
+            "marca": "SMART",
+            "model": "EQ FORTWO CABRIO",
+            "volum": 1
+        },
+        {
+            "marca": "SUBARU",
+            "model": "E OUTBACK",
+            "volum": 1
+        },
+        {
+            "marca": "SUBARU",
+            "model": "SOLTERRA",
+            "volum": 1
+        },
+        {
+            "marca": "TOYOTA",
+            "model": "PROACE",
+            "volum": 1
+        },
+        {
+            "marca": "VOLKSWAGEN",
+            "model": "ID. BUZZ",
+            "volum": 1
+        },
+        {
+            "marca": "VOLKSWAGEN",
+            "model": "ID. BUZZ CARGO",
+            "volum": 1
+        },
+        {
+            "marca": "VOLKSWAGEN",
+            "model": "TRANSPORTER CARAVELLE",
+            "volum": 1
+        },
+        {
+            "marca": "VOLVO",
+            "model": "ES90",
+            "volum": 1
+        },
+        {
+            "marca": "VOLVO",
+            "model": "MODEL NECUNOSCUT",
+            "volum": 1
+        }
+    ],
+    "radieriModele": [
+        {
+            "marca": "DACIA",
+            "model": "SPRING",
+            "volum": 30
+        },
+        {
+            "marca": "KIA",
+            "model": "EV6",
+            "volum": 12
+        },
+        {
+            "marca": "TESLA",
+            "model": "MODEL Y",
+            "volum": 4
+        },
+        {
+            "marca": "TESLA",
+            "model": "MODEL 3",
+            "volum": 3
+        },
+        {
+            "marca": "VOLKSWAGEN",
+            "model": "UP",
+            "volum": 3
+        },
+        {
+            "marca": "BMW",
+            "model": "I3",
+            "volum": 2
+        },
+        {
+            "marca": "HYUNDAI",
+            "model": "KONA",
+            "volum": 2
+        },
+        {
+            "marca": "KIA",
+            "model": "NIRO EV",
+            "volum": 2
+        },
+        {
+            "marca": "VOLKSWAGEN",
+            "model": "ID. BUZZ",
+            "volum": 2
+        },
+        {
+            "marca": "BMW",
+            "model": "I3S",
+            "volum": 1
+        },
+        {
+            "marca": "BYD",
+            "model": "DOLPHIN SURF",
+            "volum": 1
+        },
+        {
+            "marca": "FORD",
+            "model": "MUSTANG MACH E",
+            "volum": 1
+        },
+        {
+            "marca": "FORD",
+            "model": "TRANSIT",
+            "volum": 1
+        },
+        {
+            "marca": "MG",
+            "model": "ZS EV",
+            "volum": 1
+        },
+        {
+            "marca": "PEUGEOT",
+            "model": "208",
+            "volum": 1
+        },
+        {
+            "marca": "PORSCHE",
+            "model": "TAYCAN 4S",
+            "volum": 1
+        },
+        {
+            "marca": "RENAULT",
+            "model": "4 E-TECH",
+            "volum": 1
+        },
+        {
+            "marca": "RENAULT",
+            "model": "MEGANE E-TECH ELECTRIC",
+            "volum": 1
+        },
+        {
+            "marca": "RENAULT",
+            "model": "ZOE",
+            "volum": 1
+        },
+        {
+            "marca": "SKODA",
+            "model": "ENYAQ",
+            "volum": 1
+        },
+        {
+            "marca": "SMART",
+            "model": "EQ FORTWO",
+            "volum": 1
+        },
+        {
+            "marca": "VOLKSWAGEN",
+            "model": "ID.4",
+            "volum": 1
+        },
+        {
+            "marca": "VOLVO",
+            "model": "EX30",
+            "volum": 1
+        }
+    ],
+    "luna": "2026-11",
+    "lunaNume": "NOV",
+    "methodologyVersion": 2,
+    "definitions": {
+        "registrations": "Inmatriculari BEV noi si rulate in luna selectata",
+        "marketShare": "BEV noi / toate vehiculele noi din categoriile analizate",
+        "netFleetGrowth": "Inmatriculari BEV minus radieri BEV"
+    },
+    "totalOtherOwners": 1,
+    "qualityNotices": [
+        {
+            "field": "owners",
+            "unattributedVolume": 1
+        }
+    ]
+}
