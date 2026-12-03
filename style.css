@@ -2114,3 +2114,14 @@ body.comparison-page {
 .public-dashboard .period-controls,.comparison-page .comparison-period-controls{display:flex;align-items:center;gap:8px}
 .public-dashboard .period-controls label,.comparison-page .comparison-period-controls label{display:flex;align-items:center;align-self:center;line-height:1.2;margin-top:0!important;margin-bottom:0!important;padding:0}
 .public-dashboard .period-controls .month-select,.comparison-page .comparison-period-controls .month-select{display:block;box-sizing:border-box;height:40px;min-height:40px;margin:0;line-height:normal;vertical-align:middle}
+
+/* Consistent inset chevron for public period selectors across browsers. */
+.public-dashboard select.month-select,.comparison-page select.month-select {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 32px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23003f73' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px 12px;
+}
