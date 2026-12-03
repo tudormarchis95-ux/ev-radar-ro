@@ -2109,3 +2109,8 @@ body.comparison-page {
         white-space: normal;
     }
 }
+
+/* Keep period labels and native controls vertically centered. */
+.public-dashboard .period-controls,.comparison-page .comparison-period-controls{display:flex;align-items:center;gap:8px}
+.public-dashboard .period-controls label,.comparison-page .comparison-period-controls label{display:flex;align-items:center;align-self:center;line-height:1.2;margin-top:0!important;margin-bottom:0!important;padding:0}
+.public-dashboard .period-controls .month-select,.comparison-page .comparison-period-controls .month-select{display:block;box-sizing:border-box;height:40px;min-height:40px;margin:0;line-height:normal;vertical-align:middle}
