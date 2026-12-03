@@ -37,7 +37,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=20261203-chevron">
-    <link rel="stylesheet" href="site-chrome.css?v=1">
+    <link rel="stylesheet" href="site-chrome.css?v=20261203-echo">
     <style>
         /* Meniu public simplificat */
         .public-controls {
@@ -67,27 +67,10 @@
             </div>
             
             <div class="logo-area" style="display: flex; align-items: center; gap: 0.75rem;">
-                <!-- Animated EV Radar SVG Logo -->
-                <svg class="ev-radar-logo" viewBox="0 0 100 100" width="55" height="55" style="display: block;">
-                    <!-- Radar grids -->
-                    <circle cx="50" cy="50" r="45" fill="none" stroke="var(--primary-color)" stroke-width="2" opacity="0.15" />
-                    <circle cx="50" cy="50" r="30" fill="none" stroke="var(--primary-color)" stroke-width="2" opacity="0.3" />
-                    <circle cx="50" cy="50" r="15" fill="none" stroke="var(--primary-color)" stroke-width="2" opacity="0.5" />
-                    
-                    <!-- Radar sweep animation -->
-                    <line x1="50" y1="50" x2="82" y2="18" stroke="var(--secondary-color)" stroke-width="3.5" stroke-linecap="round">
-                        <animateTransform 
-                            attributeName="transform" 
-                            type="rotate" 
-                            from="0 50 50" 
-                            to="360 50 50" 
-                            dur="5s" 
-                            repeatCount="indefinite" />
-                    </line>
-                    
-                    <!-- Central Lightning Bolt representing EV -->
-                    <polygon points="48,22 59,46 50,46 52,78 41,50 50,50" fill="var(--primary-color)" />
-                </svg>
+                <!-- EV Radar icon with a subtle radar echo -->
+                <span class="ev-radar-logo ev-radar-echo" aria-hidden="true">
+                    <img src="favicon-192x192.png" alt="" width="192" height="192">
+                </span>
                 <h1 style="margin: 0; font-size: 2.8rem; font-weight: 800;">EV Radar <span>România</span></h1>
             </div>
             <p class="subtitle">Date publice despre înmatriculări, parc auto și infrastructură BEV</p>
