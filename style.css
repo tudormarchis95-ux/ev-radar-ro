@@ -1895,7 +1895,7 @@ body.comparison-page {
 }
 
 .public-dashboard .monthly-total-card {
-    border-left: 0;
+    border-left: 1px solid #9fd9cb;
     border-color: #9fd9cb;
     background: #f1fbf8;
 }
