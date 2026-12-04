@@ -52,7 +52,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261203-chevron">
+    <link rel="stylesheet" href="style.css?v=20261204-charts">
     <link rel="stylesheet" href="site-chrome.css?v=20261203-vector">
     <style>
         /* Meniu public simplificat */
@@ -154,7 +154,7 @@
                  </div>
  
                  <!-- Delimitator Luna -->
-                 <div class="month-divider animate-fade-in">
+                 <div class="month-divider animate-fade-in" id="monthly-details" tabindex="-1">
                      <span>Statistici detaliate: <strong id="divider-month-name">-</strong></span>
                  </div>
 
@@ -222,18 +222,12 @@
                  <div class="historical-charts-grid" style="margin-top: 1.5rem; display: grid; grid-template-columns: 1fr; gap: 1.5rem;">
                      <!-- Card 1: Comparatie 2025 vs 2026 -->
                      <div class="details-card card">
-                         <h3 style="font-size: 1.6rem; font-weight: 800; color: #004b87; margin-bottom: 0.5rem;">Înmatriculări lunare EV (2025 vs. 2026)</h3>
-                         
-                         <!-- Legenda sus stanga -->
-                         <div style="display: flex; gap: 1rem; margin-bottom: 1rem; font-size: 0.85rem; font-weight: 700; color: #64748b;">
-                             <div style="display: flex; align-items: center; gap: 0.4rem;">
-                                 <div style="width: 12px; height: 12px; background: #004b87; border-radius: 3px;"></div> 2026
-                             </div>
-                             <div style="display: flex; align-items: center; gap: 0.4rem;">
-                                 <div style="width: 12px; height: 12px; background: #4299e1; border-radius: 3px;"></div> 2025
-                             </div>
+                         <h3 id="monthly-chart-title">Înmatriculări lunare EV</h3>
+                         <div class="monthly-year-controls">
+                             <label class="monthly-year-primary">An <select id="monthly-chart-year" disabled></select></label>
+                             <label class="monthly-year-secondary">Compară cu <select id="monthly-chart-compare" disabled></select></label>
                          </div>
-
+                         <p class="section-desc">Alege o bară pentru a vedea statisticile lunii. Lunile fără date nu au bară.</p>
                          <div class="v-chart-scroll-wrapper">
                               <div class="v-chart-container" id="monthly-comp-list">
                                   <!-- Generat din JS -->
@@ -387,7 +381,7 @@
          </footer>
      </div>
     
-    <script src="public.js?v=20261204-seo"></script>
+    <script src="public.js?v=20261204-charts"></script>
 <script src="model-search.js?v=20261203-design2" defer></script>
 </body>
 </html>

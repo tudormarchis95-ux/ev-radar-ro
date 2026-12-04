@@ -248,6 +248,9 @@ function initUI() {
     // Actualizam optiunile disponibile (disable lunile fara date)
     updateMonthSelectOptions();
     
+    initMonthlyChart();
+    renderMonthlyChart();
+
     // Incarcam datele pentru selectia initiala
     loadMonthData();
     
@@ -269,6 +272,7 @@ async function loadMonthData() {
     const selected = getSelectedPublicMonth();
     if (!selected) return;
     const { lunaCode, lunaNume } = selected;
+    const selectionIsCurrent = () => getSelectedPublicMonth()?.lunaCode === lunaCode;
     
     // Asigura formatul YYYY-MM (cu cratima) pentru fisierele din folderul rapoarte/
     const lunaHyphen = `${lunaCode.substring(0, 4)}-${lunaCode.substring(4)}`;
@@ -282,10 +286,12 @@ async function loadMonthData() {
             throw new Error(`File not found`);
         }
         const result = await response.json();
+        if (!selectionIsCurrent()) return;
         console.log("[Public] Date incarcate din JSON static:", result);
         state.data = result;
         renderDashboard();
     } catch (err) {
+        if (!selectionIsCurrent()) return;
         console.warn("[Public] Nu s-a putut incarca fisierul JSON static. Incerc fallback din localStorage...", err);
         
         // Incercare 2: Citire din localStorage (pentru rulare locala pe file:// sau dev local)
@@ -501,128 +507,101 @@ function renderDashboard() {
     renderHistoricalCharts();
 }
 
-function renderHistoricalCharts() {
-    // 1. Înmatriculări Lunare EV
-    const currentYear = state.data && state.data.luna ? parseInt(state.data.luna.split('-')[0]) : 2026;
-    const currentLunaNume = state.data.lunaNume || 'MAY';
-    const regs2025 = {};
-    const regs2026 = {};
-    const monthsOrder = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-    
-    monthsOrder.forEach(m => {
-        regs2025[m] = 0;
-        regs2026[m] = null;
-        
-        if (state.historicalSummary) {
-            const prevYearStr = String(currentYear - 1);
-            if (state.historicalSummary[prevYearStr] && state.historicalSummary[prevYearStr][m]) {
-                const item = state.historicalSummary[prevYearStr][m];
-                regs2025[m] = item.totalAutoReg + item.totalUtilReg;
+function initMonthlyChart() {
+    const year = document.getElementById('monthly-chart-year');
+    const compare = document.getElementById('monthly-chart-compare');
+    const years = Object.keys(state.historicalSummary || {}).sort((a, b) => Number(b) - Number(a));
+    [year, compare].forEach(select => {
+        years.forEach(value => select.add(new Option(value, value)));
+        select.disabled = years.length === 0;
+        select.addEventListener('change', () => {
+            if (year.value && year.value === compare.value) {
+                const other = select === year ? compare : year;
+                other.value = years.find(value => value !== select.value) || '';
             }
-            const currYearStr = String(currentYear);
-            if (state.historicalSummary[currYearStr] && state.historicalSummary[currYearStr][m]) {
-                const item = state.historicalSummary[currYearStr][m];
-                regs2026[m] = item.totalAutoReg + item.totalUtilReg;
-            }
-        }
+            renderMonthlyChart();
+        });
     });
-    
-    // Suprascriem luna curenta din state-ul principal
-    if (state.data) {
-        regs2026[currentLunaNume] = state.data.totalAutoReg + state.data.totalUtilReg;
-    }
-    
-    // Stergem lunile viitoare in anul curent
-    const currentIdx = monthsOrder.indexOf(currentLunaNume);
-    if (currentIdx !== -1) {
-        for (let i = currentIdx + 1; i < monthsOrder.length; i++) {
-            regs2026[monthsOrder[i]] = null;
-        }
-    }
-    // Generam badge-urile de crestere procentuala (acum sunt incluse in coloane)
-    const badgesContainer = document.getElementById('growth-badges-container');
-    if (badgesContainer) {
-        badgesContainer.innerHTML = '';
-    }
-    
-    // Generam graficul comparativ 2025 vs 2026 (Format Vertical Mockup)
-    const compContainer = document.getElementById('monthly-comp-list');
-    if (compContainer) {
-        compContainer.innerHTML = '';
-        
-        // Gasim valoarea maxima pentru scalare (adaugam un buffer de 15% pentru a incapea etichetele de deasupra)
-        let maxVal = 0;
-        monthsOrder.forEach(m => {
-            if (regs2025[m] > maxVal) maxVal = regs2025[m];
-            if (regs2026[m] !== null && regs2026[m] > maxVal) maxVal = regs2026[m];
-        });
-        const scaleMax = maxVal * 1.15;
-        
-        monthsOrder.forEach(m => {
-            const val25 = regs2025[m];
-            const val26 = regs2026[m];
-            
-            const h25 = ((val25 / scaleMax) * 100).toFixed(1);
-            const h26 = val26 !== null ? ((val26 / scaleMax) * 100).toFixed(1) : 0;
-            
-            let badgeHTML = '';
-            if (val26 !== null && val26 > 0) {
-                const pct = ((val26 - val25) / val25 * 100).toFixed(1);
-                const sign = pct >= 0 ? '+' : '';
-                const badgeClass = pct >= 0 ? 'positive' : 'negative';
-                badgeHTML = `<span class="growth-badge ${badgeClass}" style="padding: 0.2rem 0.45rem; font-size: 0.78rem; border-radius: 4px; line-height: 1; font-weight: 800;">${sign}${pct}%</span>`;
-            }
+    compare.add(new Option('Fără comparație', ''));
+    compare.value = years[1] || '';
+}
 
-            const labelsAreClose = val26 !== null && Math.abs(Number(h26) - Number(h25)) < 8;
-            const col = document.createElement('div');
-            col.className = 'v-col-group';
-            col.innerHTML = `
-                <div class="v-badge-wrapper" style="height: 22px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
-                    ${badgeHTML}
-                </div>
-                <div class="v-bars" style="height: 190px;">
-                    ${val26 !== null ? `
-                        <div class="v-bar-2026" style="height: ${h26}%;">
-                            <span class="v-bar-val-static active-year ${labelsAreClose ? 'is-staggered' : ''}">${val26.toLocaleString('ro-RO')}</span>
-                        </div>
-                    ` : ''}
-                    <div class="v-bar-2025" style="height: ${h25}%;">
-                        <span class="v-bar-val-static">${val25.toLocaleString('ro-RO')}</span>
-                    </div>
-                </div>
-                <div class="v-col-lbl">${{
-                    'JAN': 'IAN', 'FEB': 'FEB', 'MAR': 'MAR', 'APR': 'APR', 'MAY': 'MAI', 'JUN': 'IUN',
-                    'JUL': 'IUL', 'AUG': 'AUG', 'SEP': 'SEP', 'OCT': 'OCT', 'NOV': 'NOV', 'DEC': 'DEC'
-                }[m] || m}</div>
-            `;
-            compContainer.appendChild(col);
-        });
-        setTimeout(() => {
-            const scrollEl = compContainer.parentElement || compContainer;
-            // Gasim ultima coloana cu date 2026 (ultima luna cu val26 !== null)
-            const cols = compContainer.querySelectorAll('.v-col-group');
-            let lastFilledCol = null;
-            let lastFilledIdx = -1;
-            monthsOrder.forEach((m, idx) => {
-                if (regs2026[m] !== null) {
-                    lastFilledCol = cols[idx];
-                    lastFilledIdx = idx;
-                }
-            });
-            if (lastFilledCol) {
-                // Centram coloana in viewport
-                const colLeft = lastFilledCol.offsetLeft;
-                const colWidth = lastFilledCol.offsetWidth;
-                const wrapperWidth = scrollEl.clientWidth;
-                const targetScroll = colLeft - (wrapperWidth / 2) + (colWidth / 2);
-                scrollEl.scrollLeft = Math.max(0, targetScroll);
-            } else {
-                // Fallback: scroll la dreapta
-                scrollEl.scrollLeft = scrollEl.scrollWidth;
-            }
-        }, 150);
+function openMonthlyChartReport(year, month) {
+    const yearSelect = document.getElementById('public-year-select');
+    const monthSelect = document.getElementById('public-month-select');
+    const monthNumber = String(Object.keys(PUBLIC_MONTH_LABELS).indexOf(month) + 1).padStart(2, '0');
+    yearSelect.value = year;
+    updateMonthSelectOptions();
+    monthSelect.value = `${monthNumber}|${month}`;
+    loadMonthData();
+    if (typeof window.gtag === 'function') {
+        window.gtag('event', 'monthly_chart_open_report', { report_period: `${year}${monthNumber}` });
     }
-    
+    const details = document.getElementById('monthly-details');
+    details.focus();
+    details.scrollIntoView({ block: 'center' });
+}
+
+function renderMonthlyChart() {
+    const container = document.getElementById('monthly-comp-list');
+    const primary = document.getElementById('monthly-chart-year').value;
+    const comparison = document.getElementById('monthly-chart-compare').value;
+    const years = [primary, comparison].filter(Boolean);
+    const months = Object.keys(PUBLIC_MONTH_LABELS);
+    const monthValue = (year, month) => {
+        const report = state.historicalSummary?.[year]?.[month];
+        return report ? report.totalAutoReg + report.totalUtilReg : null;
+    };
+    const maximum = Math.max(1, ...years.flatMap(year => months.map(month => monthValue(year, month) ?? 0)));
+    const columns = months.map(month => {
+        const column = document.createElement('div');
+        column.className = 'v-col-group';
+        const bars = document.createElement('div');
+        bars.className = 'v-bars';
+        years.forEach((year, index) => {
+            const value = monthValue(year, month);
+            if (value === null) return;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = `monthly-chart-bar ${index === 0 ? 'v-bar-2026' : 'v-bar-2025'}`;
+            button.style.height = `${value / (maximum * 1.15) * 100}%`;
+            button.setAttribute('aria-label', `${PUBLIC_MONTH_LABELS[month]} ${year}: ${value.toLocaleString('ro-RO')} înmatriculări. Deschide raportul lunar.`);
+            button.addEventListener('click', () => openMonthlyChartReport(year, month));
+            const label = document.createElement('span');
+            label.className = 'v-bar-val-static';
+            const otherValue = years.length === 2 ? monthValue(years[1 - index], month) : null;
+            if (index === 1 && otherValue !== null && Math.abs(value - otherValue) / maximum < 0.1) {
+                label.classList.add('is-staggered');
+            }
+            label.textContent = value.toLocaleString('ro-RO');
+            button.append(label);
+            bars.append(button);
+        });
+        const label = document.createElement('span');
+        label.className = 'v-col-lbl';
+        label.textContent = PUBLIC_MONTH_LABELS[month].slice(0, 3);
+        const primaryValue = monthValue(primary, month);
+        const comparisonValue = monthValue(comparison, month);
+        const growth = document.createElement('span');
+        growth.className = 'monthly-chart-growth';
+        if (primaryValue !== null && comparisonValue > 0) {
+            const change = (primaryValue - comparisonValue) / comparisonValue;
+            growth.classList.add('growth-badge', change < 0 ? 'negative' : 'positive');
+            growth.textContent = new Intl.NumberFormat('ro-RO', {
+                style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero',
+            }).format(change);
+            growth.setAttribute('aria-label', `Diferență în ${PUBLIC_MONTH_LABELS[month]} față de ${comparison}: ${growth.textContent}`);
+        }
+        column.append(growth, bars, label);
+        return column;
+    });
+    container.replaceChildren(...columns);
+}
+
+function renderHistoricalCharts() {
+    const currentYear = Number(state.data?.luna?.slice(0, 4) || 2026);
+    const currentLunaNume = state.data.lunaNume || 'MAY';
+
     // 2. Evolutie Anuala 2011 - Prezent
     const baseFleetDec2025 = FLEET_BASELINE_DEC_2025;
     const annualData = [];

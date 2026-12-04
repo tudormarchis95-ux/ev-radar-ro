@@ -10,12 +10,16 @@
     const tooltip = document.getElementById("map-tooltip");
     const legend = document.getElementById("map-legend");
     const countySelect = document.getElementById("county-select");
+    const compareSelect = document.getElementById("county-compare");
+    const trendChart = document.getElementById("county-trend-chart");
+    const trendDetail = document.getElementById("county-trend-detail");
+    const shortMonthFormatter = new Intl.DateTimeFormat("ro-RO", { month: "short", timeZone: "UTC" });
     const expandButton = document.getElementById("expand-map");
     const colors = ["#e7f3f9", "#cae5f1", "#95cde3", "#55afd2", "#218bc0", "#005596"];
     const formatter = new Intl.NumberFormat("ro-RO");
     const rateFormatter = new Intl.NumberFormat("ro-RO", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const monthFormatter = new Intl.DateTimeFormat("ro-RO", { month: "long", year: "numeric", timeZone: "UTC" });
-    const state = { period: "rolling", owner: "pf", mode: "rate", selected: "RO424" };
+    const state = { period: "rolling", owner: "pf", mode: "rate", selected: "RO424", comparison: "", trendMonth: "" };
     let registrationData;
     let mapData;
     let countyPaths = [];
@@ -65,9 +69,9 @@
         return { new: 0, used: 0 };
     }
 
-    function aggregateCounty(code) {
+    function aggregateCounty(code, months) {
         const result = { pf: emptyOwner(), company: emptyOwner(), foreign: emptyOwner(), diplomatic: emptyOwner() };
-        selectedMonths().forEach(month => {
+        months.forEach(month => {
             const county = registrationData.monthly[month].counties[code] || {};
             Object.keys(result).forEach(owner => {
                 result[owner].new += Number(county[owner]?.new || 0);
@@ -77,8 +81,8 @@
         return result;
     }
 
-    function displayedValues(code) {
-        const aggregate = aggregateCounty(code);
+    function displayedValues(code, months = selectedMonths()) {
+        const aggregate = aggregateCounty(code, months);
         let values;
         if (state.owner === "total") {
             values = Object.values(aggregate).reduce((sum, owner) => ({
@@ -200,11 +204,12 @@
 
         [...featureByCode.entries()]
             .sort((left, right) => left[1].properties.NAME_LATN.localeCompare(right[1].properties.NAME_LATN, "ro"))
-            .forEach(([code, feature]) => {
+            .forEach(([code]) => {
                 const option = document.createElement("option");
                 option.value = code;
                 option.textContent = nameFor(code);
                 countySelect.append(option);
+                compareSelect.append(option.cloneNode(true));
             });
         if (!featureByCode.has(state.selected)) state.selected = mapData.features[0].properties.NUTS_ID;
         countySelect.value = state.selected;
@@ -270,6 +275,86 @@
         countySelect.value = state.selected;
     }
 
+    function trendValue(code, month) {
+        const values = displayedValues(code, [month]);
+        return state.mode === "rate" && !values.population
+            ? null
+            : state.mode === "rate" ? values.rate : values.total;
+    }
+
+    function trendSvg(tag, attributes) {
+        const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, value));
+        return element;
+    }
+
+    function renderTrend() {
+        const months = selectedMonths();
+        const counties = [state.selected, state.comparison].filter(Boolean);
+        const series = counties.map(code => months.map(month => trendValue(code, month)));
+        const valueFormatter = state.mode === "rate" ? rateFormatter : formatter;
+        const unit = state.mode === "rate" ? "la 100.000 de locuitori" : "vehicule";
+        const maxValue = Math.max(1, ...series.flat().filter(value => value !== null));
+        const step = Math.max(1, Math.ceil(maxValue / 3));
+        const ceiling = step * 3;
+        const svg = trendSvg("svg", { viewBox: "0 0 600 180", preserveAspectRatio: "none", "aria-hidden": "true" });
+        const axis = document.createElement("div");
+        axis.className = "county-trend-axis";
+        axis.setAttribute("aria-hidden", "true");
+        for (let tick = 3; tick >= 0; tick--) {
+            const y = 12 + (3 - tick) * 52;
+            svg.append(trendSvg("line", { x1: 0, x2: 600, y1: y, y2: y, class: "trend-gridline" }));
+            const label = document.createElement("span");
+            label.textContent = formatter.format(tick * step);
+            axis.append(label);
+        }
+        const x = index => (index + 0.5) * 600 / months.length;
+        const y = value => 168 - value * 156 / ceiling;
+        series.forEach((values, index) => {
+            const className = index === 0 ? "trend-primary" : "trend-comparison";
+            const points = values.flatMap((value, i) => value === null ? [] : [[x(i), y(value)]]);
+            svg.append(trendSvg("polyline", { points: points.map(point => point.join(",")).join(" "), class: className }));
+            points.forEach(([cx, cy]) => {
+                const marker = index === 0
+                    ? trendSvg("circle", { cx, cy, r: 4, class: className })
+                    : trendSvg("rect", { x: cx - 4, y: cy - 4, width: 8, height: 8, class: className });
+                svg.append(marker);
+            });
+        });
+
+        const plot = document.createElement("div");
+        plot.className = "county-trend-plot";
+        plot.style.setProperty("--trend-months", months.length);
+        const formatValues = index => counties.map((code, i) => {
+            const value = series[i][index];
+            return `${nameFor(code)}: ${value === null ? "date indisponibile" : valueFormatter.format(value)}`;
+        }).join(" · ");
+        if (!months.includes(state.trendMonth)) state.trendMonth = months.at(-1);
+        const chooseMonth = index => {
+            state.trendMonth = months[index];
+            trendDetail.textContent = `${formatPeriod(state.trendMonth)} · ${formatValues(index)}`;
+            plot.querySelectorAll("button").forEach((button, i) => {
+                button.setAttribute("aria-pressed", String(i === index));
+            });
+        };
+        months.forEach((month, index) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = shortMonthFormatter.format(parsePeriod(month)).replace(".", "");
+            button.setAttribute("aria-label", `${formatPeriod(month)} · ${formatValues(index)} · ${unit}`);
+            button.addEventListener("click", () => chooseMonth(index));
+            plot.append(button);
+        });
+        plot.prepend(svg);
+        trendChart.replaceChildren(axis, plot);
+        chooseMonth(months.indexOf(state.trendMonth));
+        document.getElementById("county-trend-unit").textContent =
+            `Înmatriculări ${ownerLabel()} · ${unit} · ${nameFor(counties[0])} (linie continuă)` +
+            (counties[1] ? ` · ${nameFor(counties[1])} (linie întreruptă)` : "");
+        [...compareSelect.options].forEach(option => { option.disabled = option.value === state.selected; });
+        compareSelect.value = state.comparison;
+    }
+
     function render() {
         const values = mapData.features.map(feature => metric(feature.properties.NUTS_ID));
         const maximum = Math.max(1, ...values);
@@ -285,10 +370,12 @@
         updateLegend(maximum);
         updatePeriod();
         updatePanel();
+        renderTrend();
     }
 
     function selectCounty(code) {
         state.selected = code;
+        if (state.comparison === code) state.comparison = "";
         hideTooltip();
         render();
     }
@@ -324,6 +411,17 @@
             });
         });
         countySelect.addEventListener("change", () => selectCounty(countySelect.value));
+        compareSelect.addEventListener("change", () => {
+            state.comparison = compareSelect.value;
+            renderTrend();
+            if (state.comparison && typeof window.gtag === "function") {
+                window.gtag("event", "county_comparison", {
+                    primary_county: state.selected,
+                    comparison_county: state.comparison,
+                    report_mode: state.mode,
+                });
+            }
+        });
         expandButton.addEventListener("click", () => {
             const expanded = mapPanel.classList.toggle("is-expanded");
             expandButton.setAttribute("aria-pressed", String(expanded));

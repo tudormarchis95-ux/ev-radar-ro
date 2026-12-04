@@ -2125,3 +2125,18 @@ body.comparison-page {
     background-position: right 12px center;
     background-size: 12px 12px;
 }
+
+/* Monthly registration comparison */
+#monthly-chart-title { color: #004b87; margin-bottom: .75rem; }
+.monthly-year-controls { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin-bottom: .75rem; }
+.monthly-year-controls label { display: flex; align-items: center; gap: .5rem; font-weight: 700; }
+.monthly-year-controls label::before { content: ""; width: .75rem; height: .75rem; border-radius: .2rem; background: #004b87; }
+.monthly-year-controls .monthly-year-secondary::before { background: #4299e1; }
+.monthly-year-controls select { font: inherit; padding: .35rem; border: 1px solid #becddd; border-radius: .4rem; background: #fff; color: #17233a; }
+#monthly-comp-list { min-width: 860px; padding-top: 32px; }
+#monthly-comp-list .monthly-chart-bar { border: 0; padding: 0; min-height: 2px; width: 28px; cursor: pointer; }
+#monthly-comp-list .monthly-chart-bar::before { content: ""; position: absolute; inset: -20px 0 0; }
+#monthly-comp-list .monthly-chart-bar:hover { box-shadow: inset 0 0 0 2px #17233a; }
+#monthly-comp-list .monthly-chart-bar:focus-visible, #monthly-details:focus-visible { outline: 2px solid #0f172a; outline-offset: 3px; }
+#monthly-comp-list .v-bar-val-static.is-staggered { margin-bottom: 20px; }
+#monthly-comp-list .monthly-chart-growth { min-height: 1.15rem; font-size: .73rem; margin-bottom: .35rem; }
