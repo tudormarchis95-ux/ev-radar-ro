@@ -257,6 +257,10 @@ function initUI() {
     });
     
     monthSelect.addEventListener('change', () => {
+        const period = getSelectedPublicMonth();
+        if (period && typeof window.gtag === 'function') {
+            window.gtag('event', 'dashboard_month_change', { report_period: period.lunaCode });
+        }
         loadMonthData();
     });
 }
@@ -343,7 +347,7 @@ function renderDashboard() {
     let totalFleet = calculateDynamicTotalFleet(state.data, state.historicalSummary);
     
     animateElementValue('val-national-fleet', totalFleet);
-    document.getElementById('fleet-month-name').innerText = currentLunaNume + " " + currentYear;
+    document.getElementById('fleet-month-name').innerText = (PUBLIC_MONTH_LABELS[currentLunaNume] || currentLunaNume).toLowerCase() + " " + currentYear;
     document.getElementById('divider-month-name').innerText = currentLunaNume + " " + currentYear;
     setElementText('monthly-total-period', `${PUBLIC_MONTH_LABELS[currentLunaNume] || currentLunaNume} ${currentYear}`);
     setElementText('monthly-total-breakdown', `${state.data.totalAutoReg.toLocaleString('ro-RO')} autoturisme + ${state.data.totalUtilReg.toLocaleString('ro-RO')} autoutilitare · vehicule noi și importuri rulate`);

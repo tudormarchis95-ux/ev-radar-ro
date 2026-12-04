@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://evradar.electromobilitate.com/sitemap.xml
