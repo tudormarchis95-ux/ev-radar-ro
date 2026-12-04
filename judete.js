@@ -314,12 +314,7 @@
             const className = index === 0 ? "trend-primary" : "trend-comparison";
             const points = values.flatMap((value, i) => value === null ? [] : [[x(i), y(value)]]);
             svg.append(trendSvg("polyline", { points: points.map(point => point.join(",")).join(" "), class: className }));
-            points.forEach(([cx, cy]) => {
-                const marker = index === 0
-                    ? trendSvg("circle", { cx, cy, r: 4, class: className })
-                    : trendSvg("rect", { x: cx - 4, y: cy - 4, width: 8, height: 8, class: className });
-                svg.append(marker);
-            });
+
         });
 
         const plot = document.createElement("div");
@@ -341,6 +336,14 @@
             const button = document.createElement("button");
             button.type = "button";
             button.textContent = shortMonthFormatter.format(parsePeriod(month)).replace(".", "");
+            series.forEach((values, seriesIndex) => {
+                if (values[index] === null) return;
+                const marker = document.createElement("span");
+                marker.className = seriesIndex === 0 ? "trend-marker trend-primary" : "trend-marker trend-comparison";
+                marker.style.setProperty("--trend-position", y(values[index]) / 180);
+                marker.setAttribute("aria-hidden", "true");
+                button.append(marker);
+            });
             button.setAttribute("aria-label", `${formatPeriod(month)} · ${formatValues(index)} · ${unit}`);
             button.addEventListener("click", () => chooseMonth(index));
             plot.append(button);

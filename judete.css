@@ -411,12 +411,17 @@ footer a { color: var(--blue); font-weight: 700; }
 .county-trend-header select { max-width: 100%; padding: .4rem; border: 1px solid var(--line); border-radius: .4rem; color: var(--ink); background: white; }
 #county-trend-unit { color: #52647e; font-size: .9rem; }
 .county-trend-scroll { overflow-x: auto; }
-.county-trend-chart { display: flex; gap: 8px; }
-.county-trend-axis { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; height: 168px; margin-top: 6px; font-size: .75rem; color: #52647e; }
+.county-trend-chart { --chart-height: clamp(200px, 29vw, 330px); display: flex; gap: 8px; }
+.county-trend-axis { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; height: calc(var(--chart-height) * .866667 + .9rem); margin-top: calc(var(--chart-height) * .066667 - .45rem); line-height: .9rem; font-size: .75rem; color: #52647e; }
 .county-trend-plot { flex: 1; position: relative; display: grid; grid-template-columns: repeat(var(--trend-months), minmax(40px, 1fr)); padding: 0 2px 3px; }
-.county-trend-plot svg { position: absolute; inset: 0 2px auto; width: calc(100% - 4px); height: 180px; pointer-events: none; }
-.county-trend-plot button { position: relative; min-height: 214px; display: grid; align-content: end; justify-items: center; padding: 0 2px 4px; background: transparent; border: 0; border-radius: 5px; font-size: .75rem; color: var(--ink); cursor: pointer; }
-.county-trend-plot button:hover, .county-trend-plot button[aria-pressed="true"] { background: rgb(0 85 150 / 9%); }
+.county-trend-plot svg { position: absolute; inset: 0 2px auto; width: calc(100% - 4px); height: var(--chart-height); pointer-events: none; }
+.county-trend-plot button { position: relative; min-height: calc(var(--chart-height) + 32px); display: grid; align-content: end; justify-items: center; padding: 0 2px 4px; background: transparent; border: 0; border-radius: 5px; font-size: .75rem; color: var(--ink); cursor: pointer; }
+.county-trend-plot button:hover { background: rgb(0 85 150 / 5%); }
+.county-trend-plot button[aria-pressed="true"] { color: var(--blue-dark); font-weight: 800; }
+.county-trend-plot button[aria-pressed="true"]::before { content: ""; position: absolute; top: 0; left: 50%; height: var(--chart-height); border-left: 1px dashed #819fb7; pointer-events: none; }
+.county-trend-plot .trend-marker { position: absolute; left: 50%; top: calc(var(--chart-height) * var(--trend-position)); width: 9px; height: 9px; transform: translate(-50%, -50%); border: 1px solid #fff; pointer-events: none; }
+.county-trend-plot .trend-marker.trend-primary { background: var(--blue); border-radius: 50%; }
+.county-trend-plot .trend-marker.trend-comparison { background: #ad4b13; border-radius: 1px; }
 .county-trend-plot button:focus-visible { outline: 2px solid var(--blue-dark); outline-offset: -2px; }
 .county-trend-plot .trend-gridline { stroke: var(--line); }
 .county-trend-plot .trend-primary { stroke: var(--blue); fill: var(--blue); }
