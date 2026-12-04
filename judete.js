@@ -66,7 +66,7 @@
     }
 
     function aggregateCounty(code) {
-        const result = { pf: emptyOwner(), company: emptyOwner(), foreign: emptyOwner() };
+        const result = { pf: emptyOwner(), company: emptyOwner(), foreign: emptyOwner(), diplomatic: emptyOwner() };
         selectedMonths().forEach(month => {
             const county = registrationData.monthly[month].counties[code] || {};
             Object.keys(result).forEach(owner => {
@@ -96,6 +96,7 @@
             population,
             rate: population ? total / population * 100000 : 0,
             foreign: aggregate.foreign.new + aggregate.foreign.used,
+            diplomatic: aggregate.diplomatic.new + aggregate.diplomatic.used,
         };
     }
 
@@ -257,13 +258,15 @@
         document.getElementById("used-value").textContent = formatter.format(values.used);
         document.getElementById("total-value").textContent = formatter.format(values.total);
         document.getElementById("population-value").textContent = formatter.format(values.population);
+        document.getElementById("diplomatic-value").textContent = formatter.format(values.diplomatic);
+        document.getElementById("diplomatic-row").hidden = state.owner !== "total" || values.diplomatic === 0;
         document.getElementById("foreign-value").textContent = formatter.format(values.foreign);
         document.getElementById("foreign-row").hidden = state.owner !== "total" || values.foreign === 0;
         document.getElementById("context-note").textContent = state.owner === "pf"
             ? "Filtrul pentru persoane fizice reduce influența flotelor de leasing, dar harta indică județul înmatriculării, nu domiciliul sigur al utilizatorului."
             : state.owner === "company"
                 ? "Înmatriculările companiilor pot reflecta sediul juridic al firmelor și operatorilor de leasing, nu locul în care sunt utilizate vehiculele."
-                : "Totalul include persoane fizice, companii și categoria distinctă «persoană străină». Sediile firmelor de leasing pot influența puternic distribuția.";
+                : "Totalul include persoane fizice, companii și categoriile distincte «persoană străină» și «misiune diplomatică». Sediile firmelor de leasing pot influența puternic distribuția.";
         countySelect.value = state.selected;
     }
 
