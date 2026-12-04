@@ -277,40 +277,35 @@ async function loadMonthData() {
     // Asigura formatul YYYY-MM (cu cratima) pentru fisierele din folderul rapoarte/
     const lunaHyphen = `${lunaCode.substring(0, 4)}-${lunaCode.substring(4)}`;
     
+    let report;
     try {
         let response = await fetch(`rapoarte/dashboard_${lunaHyphen}.json?t=${Date.now()}`);
         if (!response.ok) {
             response = await fetch(`rapoarte/dashboard_${lunaCode}.json?t=${Date.now()}`);
         }
-        if (!response.ok) {
-            throw new Error(`File not found`);
-        }
-        const result = await response.json();
+        if (!response.ok) throw new Error(`Raport indisponibil: HTTP ${response.status}`);
+        report = await response.json();
+    } catch (error) {
         if (!selectionIsCurrent()) return;
-        console.log("[Public] Date incarcate din JSON static:", result);
-        state.data = result;
-        renderDashboard();
-    } catch (err) {
-        if (!selectionIsCurrent()) return;
-        console.warn("[Public] Nu s-a putut incarca fisierul JSON static. Incerc fallback din localStorage...", err);
-        
-        // Incercare 2: Citire din localStorage (pentru rulare locala pe file:// sau dev local)
-        const cached = localStorage.getItem('ev_radar_ro_data_' + lunaCode) || 
-                       localStorage.getItem('ev_radar_ro_data_' + lunaHyphen) ||
-                       localStorage.getItem('ev_radar_ro_data_' + lunaNume);
-        if (cached) {
-            try {
-                state.data = JSON.parse(cached);
-                console.log("[Public] Date incarcate din cache local:", state.data);
-                renderDashboard();
-            } catch (e) {
-                console.error("[Public] Eroare la citirea cache-ului:", e);
-                showEmptyDashboard("Eroare la procesarea cache-ului local.");
-            }
-        } else {
-            showEmptyDashboard(`Nu există date procesate pentru luna ${lunaNume}.`);
+        console.warn("[Public] Raportul lunar nu a putut fi încărcat. Verific copia locală.", error);
+        try {
+            const cached = localStorage.getItem('ev_radar_ro_data_' + lunaCode) ||
+                           localStorage.getItem('ev_radar_ro_data_' + lunaHyphen) ||
+                           localStorage.getItem('ev_radar_ro_data_' + lunaNume);
+            if (cached) report = JSON.parse(cached);
+        } catch (cacheError) {
+            console.warn("[Public] Copia locală nu a putut fi citită.", cacheError);
         }
     }
+
+    if (!selectionIsCurrent()) return;
+    if (!report) {
+        showEmptyDashboard(`Nu am putut încărca datele pentru ${PUBLIC_MONTH_LABELS[lunaNume] || lunaNume}.`);
+        return;
+    }
+
+    state.data = report;
+    renderDashboard();
 }
 
 function showEmptyDashboard(message) {
@@ -602,11 +597,8 @@ function renderHistoricalCharts() {
     const currentYear = Number(state.data?.luna?.slice(0, 4) || 2026);
     const currentLunaNume = state.data.lunaNume || 'MAY';
 
-    // 2. Evolutie Anuala 2011 - Prezent
-    const baseFleetDec2025 = FLEET_BASELINE_DEC_2025;
     const annualData = [];
-    // currentYear e definit deja la începutul funcției
-    
+
     // Obținem anii și îi filtrăm pentru a nu include ani mai mari decât cel selectat
     let years = [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
     if (state.historicalSummary) {
@@ -628,29 +620,12 @@ function renderHistoricalCharts() {
 
 
     let currentYearCumulativeReg = 0;
-    let currentYearCumulativeNet = 0;
-    
-    for (const m of monthsOrder) {
-        let mReg = 0;
-        let mRad = 0;
-        
-        if (state.historicalSummary && state.historicalSummary[String(currentYear)] && state.historicalSummary[String(currentYear)][m]) {
-            const item = state.historicalSummary[String(currentYear)][m];
-            mReg = item.totalAutoReg + item.totalUtilReg;
-            mRad = item.totalRadieri;
-        }
-        
-        if (m === currentLunaNume) {
-            mReg = state.data.totalAutoReg + state.data.totalUtilReg;
-            mRad = state.data.totalRadieri;
-        }
-        
-        currentYearCumulativeReg += mReg;
-        currentYearCumulativeNet += (mReg - mRad);
-        
-        if (m === currentLunaNume) break;
+    for (const month of Object.keys(PUBLIC_MONTH_LABELS)) {
+        const report = month === currentLunaNume ? state.data : state.historicalSummary?.[currentYear]?.[month];
+        if (report) currentYearCumulativeReg += report.totalAutoReg + report.totalUtilReg;
+        if (month === currentLunaNume) break;
     }
-    
+
     annualData.push({ year: currentYear, qty: currentYearCumulativeReg, active: true });
 
     let totalFleet = calculateDynamicTotalFleet(state.data, state.historicalSummary);
