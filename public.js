@@ -358,7 +358,7 @@ function renderDashboard() {
     document.getElementById('val-used-share').innerText = `${(state.data.usedShare * 100).toFixed(2)}%`;
     
     const sign = state.data.yoyGrowth >= 0 ? '+' : '';
-    document.getElementById('lbl-yoy-growth').innerText = `Evoluție YoY vs ${state.data.lunaNume} 2025`;
+    document.getElementById('lbl-yoy-growth').innerText = `Variație lunară: ${PUBLIC_MONTH_LABELS[state.data.lunaNume] || state.data.lunaNume} ${currentYear} vs. ${PUBLIC_MONTH_LABELS[state.data.lunaNume] || state.data.lunaNume} ${Number(currentYear) - 1}`;
     const yoyValEl = document.getElementById('val-yoy-growth');
     yoyValEl.innerText = `${sign}${state.data.yoyGrowth.toFixed(2)}%`;
     if (state.data.yoyGrowth >= 0) {
